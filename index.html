@@ -70,15 +70,18 @@
             color: #444;
             margin-bottom: 4px;
         }
-        .login-field input {
+        .login-field input,
+        .login-field select {
             width: 100%;
             box-sizing: border-box;
             padding: 10px 12px;
             border: 1px solid #ccc;
             border-radius: 8px;
             font-size: 1em;
+            background-color: #fff;
         }
-        .login-field input:focus {
+        .login-field input:focus,
+        .login-field select:focus {
             outline: none;
             border-color: var(--collocation-color);
             box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.15);
@@ -380,8 +383,13 @@
         <div class="login-desc">請輸入正確的班級、座號與姓名，登入後即可開始聽力集點與閱讀訂正。</div>
         <div class="login-grid">
             <div class="login-field">
-                <label for="input-class">班級（例如 101）</label>
-                <input type="text" id="input-class" placeholder="請輸入班級" required>
+                <label for="input-class">班級</label>
+                <select id="input-class" required>
+                    <option value="">請選擇班級</option>
+                    <option value="210班">210班</option>
+                    <option value="211班">211班</option>
+                    <option value="212班">212班</option>
+                </select>
             </div>
             <div class="login-field">
                 <label for="input-seat">座號（例如 05）</label>
@@ -918,7 +926,7 @@
                     loginCard.classList.add('hidden');
                     studentBar.style.display = 'flex';
                     examMain.classList.remove('hidden');
-                    studentDisplay.textContent = `${currentStudent.studentClass} 班 ${currentStudent.seatNo} 號 ${currentStudent.studentName}`;
+                    studentDisplay.textContent = `${currentStudent.studentClass} ${currentStudent.seatNo} 號 ${currentStudent.studentName}`;
                     if (shouldSync) syncToSheet(isCompleted ? 'completed' : 'login');
                 } else {
                     loginCard.classList.remove('hidden');
