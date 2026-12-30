@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>空中英語教室 2026 第 4 週 (12/28–12/31) 中級週考訂正</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --keyword-color: #e74c3c;
+            --collocation-color: #2980b9;
+            --strategy-color: #8e44ad;
+            --vocab-color: #d35400;
+            --success-color: #27ae60;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: #333;
+            line-height: 1.6;
+            padding: 15px;
+            margin: 0;
+            font-size: 16px;
+            max-width: 860px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        h1, h2 {
+            text-align: center;
+            color: var(--primary-color);
+        }
+        h1 { font-size: 1.45em; margin-bottom: 12px; }
+        h2 { font-size: 1.2em; border-bottom: 2px solid #ddd; padding-bottom: 5px; margin-top: 30px; }
+
+        /* 學生登入卡片 */
+        .login-card {
+            background: #ffffff;
+            border: 2px solid var(--primary-color);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(44, 62, 80, 0.1);
+        }
+        .login-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 6px;
+        }
+        .login-desc {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 14px;
+        }
+        .login-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        @media (max-width: 560px) {
+            .login-grid { grid-template-columns: 1fr; }
+        }
+        .login-field label {
+            display: block;
+            font-size: 0.85em;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 4px;
+        }
+        .login-field input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        .login-field input:focus {
+            outline: none;
+            border-color: var(--collocation-color);
+            box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.15);
+        }
+        .primary-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .primary-btn:hover { background-color: #1a252f; }
+
+        /* 已登入狀態列 */
+        .student-bar {
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background-color: #eaf2f8;
+            border: 1px solid #bdd6ea;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 0.92em;
+        }
+        .student-bar-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .sync-badge {
+            font-size: 0.85em;
+            color: #2c3e50;
+            background: #fff;
+            padding: 4px 10px;
+            border-radius: 999px;
+            border: 1px solid #d0dce6;
+        }
+        .small-btn {
+            background: #fff;
+            color: var(--primary-color);
+            border: 1px solid #b5c6d6;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.85em;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .small-btn:hover { background: #f2f6fa; }
+
+        .hidden { display: none !important; }
+
+        /* 單字發音集點卡 */
+        .stamp-card {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: linear-gradient(135deg, #ffffff 0%, #fef9e7 100%);
+            border: 2px solid #f39c12;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.15);
+        }
+        .stamp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            color: #d35400;
+            font-size: 0.95em;
+            margin-bottom: 8px;
+        }
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: #eee;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #f39c12, #27ae60);
+            transition: width 0.35s ease;
+        }
+        .stamp-hint {
+            font-size: 0.85em;
+            color: #666;
+        }
+
+        /* 聽力畫底線可點擊發音單字 */
+        .vocab-word {
+            color: var(--vocab-color);
+            font-weight: 700;
+            border-bottom: 2px dashed var(--vocab-color);
+            cursor: pointer;
+            padding: 0 2px;
+            border-radius: 3px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .vocab-word:hover { background-color: rgba(211, 84, 0, 0.12); }
+        .vocab-word.collected {
+            color: var(--success-color);
+            border-bottom: 2px solid var(--success-color);
+            background-color: rgba(39, 174, 96, 0.12);
+        }
+        .vocab-word.collected::after {
+            content: " ✓";
+            font-size: 0.85em;
+        }
+
+        /* 發音提示 Toast */
+        .vocab-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background-color: #2c3e50;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.95em;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s, transform 0.25s;
+            z-index: 200;
+            white-space: nowrap;
+        }
+        .vocab-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        details {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        details[open] { box-shadow: 0 6px 12px rgba(0,0,0,0.1); }
+        summary {
+            font-size: 1.08em;
+            font-weight: 700;
+            color: var(--primary-color);
+            cursor: pointer;
+            outline: none;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        summary::-webkit-details-marker { display: none; }
+        summary::after {
+            content: "▼";
+            font-size: 0.8em;
+            color: #888;
+            transition: transform 0.3s;
+        }
+        details[open] summary::after { transform: rotate(180deg); }
+        .content {
+            margin-top: 15px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+        iframe {
+            width: 100%;
+            height: 100px;
+            border: none;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            margin-bottom: 12px;
+        }
+        .audio-label {
+            font-size: 0.9em;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 6px 0 4px;
+        }
+        .transcript {
+            background-color: #fafafa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+            color: #444;
+            border-left: 4px solid #bdc3c7;
+        }
+        .translation {
+            color: #555;
+            font-size: 0.9em;
+            margin-top: 10px;
+            margin-bottom: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #ccc;
+        }
+        .analysis {
+            background-color: #eaf2f8;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.95em;
+        }
+        .keyword {
+            color: var(--keyword-color);
+            font-weight: bold;
+            background-color: rgba(231, 76, 60, 0.1);
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+        .collocation {
+            color: var(--collocation-color);
+            font-weight: bold;
+            background-color: rgba(41, 128, 185, 0.1);
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+        .strategy { color: var(--strategy-color); font-weight: bold; }
+        .answer {
+            font-weight: bold;
+            color: var(--success-color);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .blank-item {
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        .blank-item:last-child { border-bottom: none; }
+
+        /* 閱讀解析鎖定與完成回報區 */
+        .reading-locked-banner {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 16px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .reading-content-locked { display: none; }
+        .reading-unlocked-banner {
+            display: none;
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 12px 16px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        .finish-card {
+            background: linear-gradient(135deg, #e8f8f0 0%, #ffffff 100%);
+            border: 2px solid var(--success-color);
+            border-radius: 14px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+        .finish-btn {
+            background-color: var(--success-color);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-size: 1.05em;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .finish-btn:hover { background-color: #219150; }
+        .finish-btn:disabled {
+            background-color: #95a5a6;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>空中英語教室 2026 第 4 週 (12/28–12/31) 中級週考訂正</h1>
+
+    <!-- 學生登入區塊 -->
+    <div class="login-card" id="login-card">
+        <div class="login-title">🧑‍🎓 學生訂正登入（進度將自動記錄至老師試算表）</div>
+        <div class="login-desc">請輸入正確的班級、座號與姓名，登入後即可開始聽力集點與閱讀訂正。</div>
+        <div class="login-grid">
+            <div class="login-field">
+                <label for="input-class">班級（例如 101）</label>
+                <input type="text" id="input-class" placeholder="請輸入班級" required>
+            </div>
+            <div class="login-field">
+                <label for="input-seat">座號（例如 05）</label>
+                <input type="text" id="input-seat" placeholder="請輸入座號" required>
+            </div>
+            <div class="login-field">
+                <label for="input-name">姓名</label>
+                <input type="text" id="input-name" placeholder="請輸入姓名" required>
+            </div>
+        </div>
+        <button type="button" class="primary-btn" id="login-btn">登入並開始訂正</button>
+    </div>
+
+    <!-- 已登入資訊列 -->
+    <div class="student-bar" id="student-bar">
+        <div>👤 目前登入：<strong id="student-display"></strong></div>
+        <div class="student-bar-actions">
+            <span class="sync-badge" id="sync-status">☁️ 準備同步</span>
+            <button type="button" class="small-btn" id="manual-sync-btn">🔄 立即同步</button>
+            <button type="button" class="small-btn" id="logout-btn">切換帳號</button>
+        </div>
+    </div>
+
+    <!-- 主要訂正區（登入後解鎖顯示） -->
+    <div id="exam-main-content" class="hidden">
+
+        <!-- 單字發音集點卡 -->
+        <div class="stamp-card" id="stamp-card">
+            <div class="stamp-header">
+                <span>🔊 聽力單字發音集點卡</span>
+                <span id="stamp-counter">0 / 0</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="stamp-hint" id="stamp-hint">點擊聽力逐字稿中「虛線底線」的單字聽發音，集滿即可自動解鎖 Part 2 閱讀解析！</div>
+        </div>
+
+        <h2>Part 1 聽力理解 (Listening Section)</h2>
+
+        <!-- 第 1 題 -->
+        <details>
+            <summary>第 1 題：看圖辨義 (Pictures)</summary>
+            <div class="content">
+                <iframe src="https://drive.google.com/file/d/1N7zeoNqC3N_mw0xO50cDO5lKUteGe9CL/preview" allow="autoplay"></iframe>
+                <div class="answer">解答：(C)</div>
+                <div class="transcript">
+                    <strong>M:</strong> <span class="collocation">A <span class="vocab-word" data-word="combination" data-meaning="組合；結合">combination</span> of</span> <span class="keyword">bright fireworks</span>, colorful lights, and people's reactions can <span class="vocab-word" data-word="portray" data-meaning="描繪；展現">portray</span> the lively <span class="vocab-word" data-word="atmosphere" data-meaning="氣氛；氛圍">atmosphere</span> of a special event. <span class="keyword">Reporters</span> may talk to people at the event and ask how they feel about the show. <span class="collocation">At the same time</span>, <span class="keyword">photographers</span> can <span class="vocab-word" data-word="capture" data-meaning="捕捉；拍攝">capture</span> the fireworks. These pictures and <span class="keyword">interviews</span> can help people understand the excitement of the event and remember the special night.<br>
+                    <strong>Q:</strong> Which picture best describes the passage?
+                </div>
+                <div class="analysis">
+                    <strong>深度解析：</strong><br>
+                    • <span class="strategy">關鍵字抓取：</span>聽到 <span class="keyword">bright fireworks</span>（璀璨煙火）、<span class="keyword">reporters</span>（記者採訪）與 <span class="keyword">photographers</span>（攝影師拍攝），即可鎖定同時呈現煙火秀與媒體採訪／拍攝的活動場景。<br>
+                    • <span class="strategy">必背搭配詞：</span><span class="collocation">a combination of...</span>（…的結合）、<span class="collocation">at the same time</span>（與此同時）。綜合場景特徵，正確圖片為 <strong>(C)</strong>。
+                </div>
+            </div>
+        </details>
+
+        <!-- 第 2 題 -->
+        <details>
+            <summary>第 2 題：看圖辨義 (Pictures - 多選兩題)</summary>
+            <div class="content">
+                <iframe src="https://drive.google.com/file/d/1YAPOKR3Iurg-FYJK6ibUxDdHCEDTqSk2/preview" allow="autoplay"></iframe>
+                <div class="answer">解答：(A) (D)</div>
+                <div class="transcript">
+                    <strong>Q:</strong> What does the picture <span class="vocab-word" data-word="indicate" data-meaning="顯示；指出">indicate</span> about the woman?<br>
+                    A. The <span class="vocab-word" data-word="astronaut" data-meaning="太空人">astronaut</span> is <span class="collocation">on a <span class="vocab-word" data-word="mission" data-meaning="任務">mission</span></span>.<br>
+                    B. A person is operating a vehicle.<br>
+                    C. A shooting star is flying by quickly.<br>
+                    D. There is a <span class="vocab-word" data-word="spacecraft" data-meaning="太空船">spacecraft</span> <span class="collocation">in outer space</span>.
+                </div>
+                <div class="analysis">
+                    <strong>深度解析：</strong><br>
+                    • <span class="strategy">圖像細節對應：</span>圖中可見一名穿著太空衣的女性 <span class="keyword">astronaut</span>（太空人）漂浮在太空中，身旁以安全繩連接著一艘 <span class="keyword">spacecraft</span>（太空船）。<br>
+                    • <span class="strategy">選項判別：</span>(A) 太空人正在執行任務（<span class="collocation">on a mission</span>）與 (D) 外太空中有艘太空船（<span class="collocation">in outer space</span>）完全吻合畫面；(B) 駕駛交通工具（太空人正漂浮於艙外）與 (C) 流星飛過皆與圖不符。
+                </div>
+            </div>
+        </details>
+
+        <!-- 第 3 題 -->
+        <details>
+            <summary>第 3 題：最佳回應句 (Best Response)</summary>
+            <div class="content">
+                <iframe src="https://drive.google.com/file/d/15t3jVDlrxYpMkT9UFZRBta868jUCGkZu/preview" allow="autoplay"></iframe>
+                <div class="answer">解答：(B)</div>
+                <div class="transcript">
+                    You must <span class="collocation">ask for <span class="vocab-word" data-word="permission" data-meaning="許可；允許">permission</span></span> before using someone's work, <span class="keyword">unless they <span class="vocab-word" data-word="consent" data-meaning="同意；准許">consent</span></span>.<br>
+                    A. I saw it online.<br>
+                    B. I'll <span class="collocation">keep it in mind</span>.<br>
+                    C. Let's use this one.<br>
+                    D. I'll take a look.
+                </div>
+                <div class="analysis">
+                    <strong>深度解析：</strong><br>
+                    • <span class="strategy">語氣與情境推論：</span>題幹使用 <strong>must</strong> 表達提醒與規定：「在使用他人作品前必須先徵求許可（<span class="collocation">ask for permission</span>），除非對方同意（<span class="keyword">consent</span>）」。<br>
+                    • <span class="strategy">自然回應：</span>面對他人的提醒或告誡，最得體的回應是 <strong>(B) I'll keep it in mind.</strong>（我會記在心裡）。
+                </div>
+            </div>
+        </details>
+
+        <!-- 第 4 題 -->
+        <details>
+            <summary>第 4 題：最佳回應句 (Best Response)</summary>
+            <div class="content">
+                <iframe src="https://drive.google.com/file/d/1UtWjdLkiZU6w7qu5MIHqBsmOg3U8WOtW/preview" allow="autoplay"></iframe>
+                <div class="answer">解答：(C)</div>
+                <div class="transcript">
+                    Students need to <span class="collocation"><span class="vocab-word" data-word="adapt" data-meaning="適應">adapt</span> to</span> <span class="keyword">new learning <span class="vocab-word" data-word="method" data-meaning="方法">methods</span></span> when they enter high school.<br>
+                    A. The break is short.<br>
+                    B. I like this subject.<br>
+                    C. It may <span class="collocation">take time</span>.<br>
+                    D. I don't study at night.
+                </div>
+                <div class="analysis">
+                    <strong>深度解析：</strong><br>
+                    • <span class="strategy">關鍵搭配詞：</span><span class="collocation">adapt to</span> 意為「適應」，句意指出「學生升上高中後需要適應新的學習方法」。<br>
+                    • <span class="strategy">語意承接：</span>適應新環境與新方法通常無法一蹴可幾，因此回答 <strong>(C) It may take time.</strong>（這可能需要一點時間）最切合語境。
+                </div>
+            </div>
+        </details>
+
+        <!-- 第 5 題 -->
+        <details>
+            <summary>第 5 題：最佳回應句 (Best Response)</summary>
+            <div class="content">
+                <iframe src="https://drive.google.com/file/d/14C9bA9AaiaPBjGCzcBYdoEiDDI0TmRHH/preview" allow="autoplay"></iframe>
+                <div class="answer">解答：(D)</div>
+                <div class="transcript">
+                    The team <span class="keyword">celebrated their <span class="vocab-word" data-word="triumph" data-meaning="勝利；凱旋">triumph</span></span> after <span class="vocab-word" data-word="defeat" data-meaning="擊敗">defeating</span> their <span class="vocab-word" data-word="opponent" data-meaning="對手">opponent</span> in the final.<br>
+                    A. The game was tied.<br>
+                    B. The stadium is new.<br>
+                    C. I didn't start at all.<br>
+                    D. They <span class="keyword">deserved</span> it.
+                </div>
+                <div class="analysis">
+                    <strong>深度解析：</strong><br>
+                    • <span class="strategy">關鍵字抓取：</span>聽到 <span class="keyword">triumph</span>（勝利）、<span class="keyword">defeating their opponent</span>（擊敗對手）與 <span class="keyword">in the final</span>（在決賽中），可知球隊奪得冠軍並熱烈慶祝。<br>
+                    • <span class="strategy">語氣推論：</span>(A) 比賽平手與事實矛盾；只有 <strong>(D) They deserved it.</strong>（他們實至名歸）展現對勝方的肯定與附和。
+                </div>
+            </div>
+        </details>
+
+        <!-- 第 6 題 -->
+        <details>
+            <summary>第 6 題：簡短會話 (Short Conversations)</summary>
+            <div class="content">
+                <iframe src="https://drive.google.com/file/d/1cliaMNDAjsmzxfDgtj1CVnPNNCk5UBmm/preview" allow="autoplay"></iframe>
+                <div class="answer">解答：(C)</div>
+                <div class="transcript">
+                    <strong>W:</strong> This hospital is <span class="vocab-word" data-word="indispensable" data-meaning="不可或缺的">indispensable</span> for our community. But it's no longer big enough to serve our needs.<br>
+                    <strong>M:</strong> That's why <span class="keyword">a new wing will be added</span> to the hospital next year.<br>
+                    <strong>W:</strong> Really? Did the board <span class="vocab-word" data-word="approve" data-meaning="批准；核准">approve</span> the <span class="vocab-word" data-word="proposal" data-meaning="提案；計畫書">proposal</span>?<br>
+                    <strong>M:</strong> Yes. It will have over a hundred beds, <span class="collocation">intensive care units</span> and a lot more.<br>
+                    <strong>W:</strong> When is the <span class="keyword"><span class="vocab-word" data-word="construction" data-meaning="建造；施工">construction</span></span> expected to start?<br>
+                    <strong>M:</strong> It's <span class="collocation">scheduled to</span> start in March and finish by the end of next year.<br>
+                    <strong>Q:</strong> What are these people mainly talking about?<br>
+                    A. A team of doctors. &nbsp; B. A medical surgery. &nbsp; C. A building project. &nbsp; D. A computer system.
+                </div>
+                <div class="analysis">
+                    <strong>深度解析：</strong><br>
+                    • <span class="strategy">同義字替換：</span>對話雖發生在醫院話題，但焦點並非醫療手術或醫生團隊，而是 <span class="keyword">a new wing will be added</span>（增建新側翼大樓）與 <span class="keyword">construction</span>（施工進度），在選項中同義替換為 <strong>(C) A building project</strong>（一項建築工程）。<br>
+                    • <span class="strategy">實用搭配詞：</span><span class="collocation">intensive care units</span>（加護病房，簡稱 ICU）、<span class="collocation">be scheduled to + V</span>（預定於…）。
+                </div>
+            </div>
+        </details>
+
+        <!-- 第 7 題 -->
+        <details>
+            <summary>第 7 題：簡短會話 (Short Conversations)</summary>
+            <div class="content">
+                <iframe src="https://drive.google.com/file/d/1mFUrgu4bBDiqvMSoXvyLYzxg3rK2xvTy/preview" allow="autoplay"></iframe>
+                <div class="answer">解答：(B)</div>
+                <div class="transcript">
+                    <strong>M:</strong> Did you finish the <span class="keyword">homework</span> for today's chemistry class?<br>
+                    <strong>W:</strong> Not yet. I'm not sure how to use the <span class="vocab-word" data-word="formula" data-meaning="公式">formula</span> correctly.<br>
+                    <strong>M:</strong> Let's check the formula together before we start the <span class="vocab-word" data-word="experiment" data-meaning="實驗">experiment</span>.<br>
+                    <strong>W:</strong> Good idea. I also want to understand what each number means.<br>
+                    <strong>M:</strong> First, put the numbers into the formula carefully and check your answer.<br>
+                    <strong>W:</strong> Got it. Then we can compare our results with the other groups.<br>
+                    <strong>Q:</strong> What are the two people working on?<br>
+                    A. An interview. &nbsp; B. An assignment. &nbsp; C. A camping trip. &nbsp; D. A public speech.
+                </div>
+                <div class="analysis">
+                    <strong>深度解析：</strong><br>
+                    • <span class="strategy">同義字替換：</span>第一句即點出核心關鍵字 <span class="keyword">homework</span>（化學課作業），後續兩人討論代入公式（formula）並核對答案，正是學測聽力常見的同義替換：<strong>homework = assignment</strong>，故選 <strong>(B)</strong>。
+                </div>
+            </div>
+        </details>
+
+        <!-- 第 8 題 -->
+        <details>
+            <summary>第 8 題：簡短會話 (Short Conversations)</summary>
+            <div class="content">
+                <iframe src="https://drive.google.com/file/d/1MLOjDDKXDH6WM4zXdKJUSX4eQvxG0gq7/preview" allow="autoplay"></iframe>
+                <div class="answer">解答：(A)</div>
+                <div class="transcript">
+                    <strong>M:</strong> Have you ever seen a waterfall this huge before?<br>
+                    <strong>W:</strong> No, I haven't. The sight of it really <span class="keyword"><span class="vocab-word" data-word="awe" data-meaning="使敬畏；使驚嘆">awes</span> me</span>. I <span class="collocation">can hardly believe my eyes</span>.<br>
+                    <strong>M:</strong> Me neither. The sound of the water is <span class="vocab-word" data-word="incredible" data-meaning="驚人的；難以置信的">incredible</span>.<br>
+                    <strong>W:</strong> I can't believe how powerful nature can be. It makes me feel small.<br>
+                    <strong>M:</strong> I know. The view from this bridge is even more amazing than I expected.<br>
+                    <strong>W:</strong> Same here. I think this place will awe everyone who visits it.<br>
+                    <strong>Q:</strong> How does the woman feel about the waterfall?<br>
+                    A. She is amazed by it. &nbsp; B. She is afraid of it. &nbsp; C. She is bored with it. &nbsp; D. She is sad about it.
+                </div>
+                <div class="analysis">
+                    <strong>深度解析：</strong><br>
+                    • <span class="strategy">情緒與同義替換：</span>女生用 <span class="keyword">awes me</span>（令我讚嘆敬畏）以及慣用語 <span class="collocation">can hardly believe my eyes</span>（簡直不敢相信自己的眼睛）表達震撼，對應選項 <strong>(A) She is amazed by it.</strong>（她對此感到驚嘆不已）。
+                </div>
+            </div>
+        </details>
+
+        <!-- 題組 第 9-12 題 -->
+        <details>
+            <summary>題組 第 9–12 題：長篇聽解 (Long Conversation and Talk)</summary>
+            <div class="content">
+                <div class="audio-label">🎧 第 9 題音檔（含長篇對話）</div>
+                <iframe src="https://drive.google.com/file/d/1tJIOiWExViuogiO-vPshnFBd4IjDzeBM/preview" allow="autoplay"></iframe>
+                <div class="audio-label">🎧 第 10 題音檔</div>
+                <iframe src="https://drive.google.com/file/d/1DgyAFD4Wx1z-ammyjHWsy8PE6CyecYEX/preview" allow="autoplay"></iframe>
+                <div class="audio-label">🎧 第 11 題音檔</div>
+                <iframe src="https://drive.google.com/file/d/1KG9ylYnew7Ds8v7wPX-pzaJAdr-DF1kW/preview" allow="autoplay"></iframe>
+                <div class="audio-label">🎧 第 12 題音檔</div>
+                <iframe src="https://drive.google.com/file/d/1t6tTV0D4p1i3avTbFFEpIPzU2Yd5MhB3/preview" allow="autoplay"></iframe>
+
+                <div class="answer">解答：9. (A) &nbsp; 10. (C) &nbsp; 11. (D) &nbsp; 12. (A)</div>
+                <div class="transcript">
+                    <strong>M:</strong> Did you hear that our community will <span class="vocab-word" data-word="recruit" data-meaning="招募">recruit</span> <span class="keyword">volunteers</span> for a <span class="vocab-word" data-word="disaster relief" data-meaning="救災">disaster relief</span> program this summer?<br>
+                    <strong>W:</strong> Yes. They're looking for people to join a <span class="keyword">three-weekend training program</span>.<br>
+                    <strong>M:</strong> When will the training begin, and how many people are they hoping to recruit?<br>
+                    <strong>W:</strong> It starts on July 6, and they hope to recruit thirty volunteers in total.<br>
+                    <strong>M:</strong> Where will the training <span class="collocation">take place</span>?<br>
+                    <strong>W:</strong> At the community center and the nearby sports field, depending on the activity.<br>
+                    <strong>M:</strong> Unlike regular volunteer work, this program sounds quite demanding and practical.<br>
+                    <strong>W:</strong> It is. We may experience physical and mental <span class="vocab-word" data-word="hardship" data-meaning="艱辛；困苦">hardship</span> during the training.<br>
+                    <strong>M:</strong> What kinds of emergencies will the trainers <span class="vocab-word" data-word="simulate" data-meaning="模擬">simulate</span> during the program?<br>
+                    <strong>W:</strong> They'll simulate <span class="keyword">earthquakes, floods, and building accidents</span> so we can practice responding quickly.<br>
+                    <strong>M:</strong> Will we have to <span class="vocab-word" data-word="scramble" data-meaning="急忙；奮力搶救">scramble</span> to help injured people and move them to safe areas?<br>
+                    <strong>W:</strong> Yes. We'll practice carrying people carefully and communicating with other volunteers.<br>
+                    <strong>M:</strong> Will we learn <span class="collocation">first aid</span>, too, or only practice rescue skills?<br>
+                    <strong>W:</strong> Yes. <span class="keyword">A doctor</span> will teach us basic first aid and safety <span class="vocab-word" data-word="procedure" data-meaning="程序；步驟">procedures</span> on the first day.<br>
+                    <strong>M:</strong> How many volunteers have <span class="collocation">signed up</span> so far?<br>
+                    <strong>W:</strong> Eighteen people have signed up, so <span class="keyword">twelve more volunteers</span> are still needed.<br>
+                    <strong>M:</strong> Sounds good. I'll sign up tonight and prepare everything we need for the first day.<br><br>
+                    <strong>Q9:</strong> What is the main purpose of the training program? (A) To train volunteers. (B) To build a hospital. (C) To hire doctors. (D) To raise money.<br>
+                    <strong>Q10:</strong> How many more volunteers does the training program need? (A) 36. (B) 18. (C) 12. (D) 30.<br>
+                    <strong>Q11:</strong> What professional will join on the first day? (A) A psychologist. (B) A carpenter. (C) A fireman. (D) A doctor.<br>
+                    <strong>Q12:</strong> What kinds of emergencies will they practice during the program? (圖片四選一)
+                </div>
+                <div class="translation">
+                    <strong>【中文翻譯】</strong><br>
+                    男：你聽說我們社區今年夏天要招募救災計畫的志工嗎？<br>
+                    女：聽說了。他們正在找人參加一個為期三個週末的訓練計畫。<br>
+                    男：訓練什麼時候開始？他們希望招募多少人？<br>
+                    女：從 7 月 6 日開始，他們總共希望能招募 30 名志工。<br>
+                    男：訓練會在哪裡舉行？<br>
+                    女：在社區中心和附近的運動場，視活動內容而定。<br>
+                    男：跟一般的志工服務不同，這個計畫聽起來相當吃重而且務實。<br>
+                    女：沒錯。我們在訓練期間可能會面臨身心上的艱辛。<br>
+                    男：訓練員在課程中會模擬哪幾種緊急狀況？<br>
+                    女：他們會模擬地震、水災和建築意外，讓我們練習迅速應變。<br>
+                    男：我們需要急忙協助傷患並將他們移至安全區域嗎？<br>
+                    女：是的。我們會練習小心搬運傷患並與其他志工溝通。<br>
+                    男：我們也會學急救嗎，還是只練習救援技巧？<br>
+                    女：會的。第一天會有一位醫生教導我們基本急救與安全程序。<br>
+                    男：目前已經有多少志工報名了？<br>
+                    女：已經有 18 人報名，所以還需要 12 名志工。<br>
+                    男：聽起來不錯。我今晚就去報名，並準備第一天需要的所有物品。
+                </div>
+                <div class="analysis">
+                    <strong>深度解析：</strong><br>
+                    • <strong>第 9 題 (A)：</strong><span class="strategy">主旨抓取</span> — 開頭即明講社區要 <span class="keyword">recruit volunteers</span> 參加救災訓練課程（<span class="keyword">training program</span>），故主要目的為訓練志工。<br>
+                    • <strong>第 10 題 (C)：</strong><span class="strategy">數字細節陷阱</span> — 題目問的是「還需要多招募幾人（How many <strong>more</strong>）」，共需 30 人、已有 18 人報名（<span class="collocation">signed up</span>），女生明確說出 <span class="keyword">twelve more volunteers</span>，故選 12。<br>
+                    • <strong>第 11 題 (D)：</strong><span class="strategy">人物細節</span> — 對應關鍵句「<span class="keyword">A doctor</span> will teach us basic first aid and safety procedures on the first day」，故選醫生。<br>
+                    • <strong>第 12 題 (A)：</strong><span class="strategy">細節對應圖示</span> — 對話提及模擬 <span class="keyword">earthquakes, floods, and building accidents</span>（地震、水災與建築意外），對應正確圖示選項 (A)。
+                </div>
+            </div>
+        </details>
+
+        <h2>Part 2 閱讀解析 (Reading Section)</h2>
+
+        <div class="reading-locked-banner" id="reading-locked-banner">
+            🔒 閱讀解析目前鎖定中！請先完成上方聽力逐字稿的所有「畫底線單字」發音集點（還差 <span id="remaining-count">0</span> 個）。
+        </div>
+        <div class="reading-unlocked-banner" id="reading-unlocked-banner">
+            🎉 恭喜集滿所有聽力單字發音！Part 2 閱讀解析已自動解鎖！
+        </div>
+
+        <div id="reading-section-wrapper" class="reading-content-locked">
+
+            <!-- I. Vocabulary 詞彙 -->
+            <details>
+                <summary>I. Vocabulary 詞彙 (第 1–5 題)</summary>
+                <div class="content">
+                    <div class="analysis">
+                        <div class="blank-item">
+                            <strong>1. 解答：(B) gravity</strong><br>
+                            題目：If there were no _____ on Earth, people <span class="keyword">couldn't stay on the ground</span> and could <span class="keyword">float freely</span>.<br>
+                            <span class="strategy">解題策略：</span>因果線索題。後方提到「人們無法留在地面而會自由漂浮」，可知缺少的是「重力」（<strong>gravity</strong>）。<br>
+                            干擾選項：(A) genre 類型；體裁、(C) triumph 勝利、(D) tap 輕拍；水龍頭。
+                        </div>
+                        <div class="blank-item">
+                            <strong>2. 解答：(D) adapt</strong><br>
+                            題目：Some plants can <span class="collocation">_____ to</span> <span class="keyword">dry conditions</span> by storing water in their leaves and stems.<br>
+                            <span class="strategy">解題策略：</span>搭配詞判別。<span class="collocation">adapt to + N</span> 意為「適應…」，符合植物透過儲水「適應乾燥環境」的語意。<br>
+                            干擾選項：(A) scramble 攀爬；急忙、(B) reflect 反映；反射、(C) modernize 使現代化。
+                        </div>
+                        <div class="blank-item">
+                            <strong>3. 解答：(C) combination</strong><br>
+                            題目：This new dish is a delicious <span class="collocation">_____ of</span> <span class="keyword">sweet fruit, fresh yogurt, and crunchy nuts</span>.<br>
+                            <span class="strategy">解題策略：</span>搭配詞與列舉線索。<span class="collocation">a combination of A, B, and C</span> 表示「A、B 與 C 的美味組合」。<br>
+                            干擾選項：(A) formula 公式；配方、(B) platform 平台；月台、(D) spacecraft 太空船。
+                        </div>
+                        <div class="blank-item">
+                            <strong>4. 解答：(A) unfolded</strong><br>
+                            題目：As the meeting _____, the team <span class="keyword">gradually found</span> several problems they had not expected.<br>
+                            <span class="strategy">解題策略：</span>語境推論。<strong>unfold</strong> 作不及物動詞指事件、會議或劇情「展開、逐漸發展」，呼應後方「逐漸發現未預期的問題」。<br>
+                            干擾選項：(B) recruited 招募、(C) portrayed 描繪、(D) symbolized 象徵。
+                        </div>
+                        <div class="blank-item">
+                            <strong>5. 解答：(B) farewell</strong><br>
+                            題目：We had a small <span class="collocation">_____ party</span> for Lisa <span class="keyword">before she moved to another city</span> with her family.<br>
+                            <span class="strategy">解題策略：</span>固定搭配與情境線索。搬到其他城市前舉辦的派對是「歡送會」（<span class="collocation">farewell party</span>）。<br>
+                            干擾選項：(A) hardship 艱辛、(C) adaptation 改編；適應、(D) motion 動作；提議。
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- II. Passage Completion 文意選填 -->
+            <details>
+                <summary>II. Passage Completion 文意選填 (第 6–15 題)</summary>
+                <div class="content">
+                    <div class="transcript">
+                        <strong>【文章主旨】</strong>介紹發跡於南韓、如今風靡全球的數位漫畫平台 <strong>WEBTOON</strong>。其專為手機與平板設計的「滑動閱讀」模式、豐富多元的題材與出人意料的劇情轉折，讓讀者隨時隨地都能輕鬆看漫畫，改變現代人接觸漫畫的方式。
+                    </div>
+                    <div class="analysis">
+                        <div class="blank-item">
+                            <strong>6. 解答：(F) platform（平台，n.）</strong><br>
+                            <span class="strategy">詞性與語意：</span>不定冠詞 a 與形容詞 digital comic 後缺單數名詞，指名為 WEBTOON 的數位漫畫「平台」。
+                        </div>
+                        <div class="blank-item">
+                            <strong>7. 解答：(C) worldwide（在全世界，adv.）</strong><br>
+                            <span class="strategy">詞性與語意：</span>完整句 is now available 後接副詞修飾，與前文 began in South Korea 形成對比，表示如今「全球皆可使用」。
+                        </div>
+                        <div class="blank-item">
+                            <strong>8. 解答：(E) designed（被設計，p.p.）</strong><br>
+                            <span class="strategy">詞性與搭配：</span>be 動詞 are 後接過去分詞構成被動語態，<span class="collocation">be designed to + V</span> 意為「被設計用來…」（在手機與平板上閱讀）。
+                        </div>
+                        <div class="blank-item">
+                            <strong>9. 解答：(I) through（瀏覽；貫穿，prep.）</strong><br>
+                            <span class="strategy">搭配詞：</span><span class="collocation">scroll through</span> 為數位閱讀常見片語，意為「滑動瀏覽」，與後方 instead of turning pages（而非翻頁）對照。
+                        </div>
+                        <div class="blank-item">
+                            <strong>10. 解答：(G) whether（無論，conj.）</strong><br>
+                            <span class="strategy">句型結構：</span>看到後方的 <span class="keyword">or</span>（...on the go <strong>or</strong> at home），立刻鎖定對等連接詞句型 <span class="collocation">whether A or B</span>（無論是在外出途中或在家裡）。
+                        </div>
+                        <div class="blank-item">
+                            <strong>11. 解答：(H) follow（遵循，v.）</strong><br>
+                            <span class="strategy">詞性與搭配：</span>主詞 Some of the stories 後缺複數動詞，<span class="collocation">follow common formulas</span> 意為「遵循常見的公式／套路」。
+                        </div>
+                        <div class="blank-item">
+                            <strong>12. 解答：(A) twists（轉折，n.）</strong><br>
+                            <span class="strategy">搭配詞：</span><span class="collocation">plot twists</span> 為固定名詞片語，意為「劇情轉折」，與前文「遵循公式」形成對比，呼應 surprise readers。
+                        </div>
+                        <div class="blank-item">
+                            <strong>13. 解答：(J) variety（多樣性，n.）</strong><br>
+                            <span class="strategy">固定片語：</span><span class="collocation">a variety of + 複數名詞</span> 意為「各式各樣的…」，此處指各式各樣的漫畫類型（genres）。
+                        </div>
+                        <div class="blank-item">
+                            <strong>14. 解答：(D) range（範圍涵蓋，v.）</strong><br>
+                            <span class="strategy">搭配詞：</span>後方出現 <span class="keyword">from</span> comedy <span class="keyword">to</span> action，直接鎖定必考句型 <span class="collocation">range from A to B</span>（範圍從 A 到 B）。
+                        </div>
+                        <div class="blank-item">
+                            <strong>15. 解答：(B) match（符合，v.）</strong><br>
+                            <span class="strategy">文法與語意：</span>關代 that 引導形容詞子句修飾複數先行詞 plots，缺原形動詞；<span class="collocation">match one's interests</span> 意為「符合某人的興趣」。
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- III. Reading Comprehension 閱讀理解 -->
+            <details>
+                <summary>III. Reading Comprehension 閱讀理解 (第 16–18 題)</summary>
+                <div class="content">
+                    <div class="transcript">
+                        <strong>【文章主旨】</strong>回顧 NASA 於 1977 年發射的「航海家一號」（Voyager 1）探測器。它原定任務是探測木星（發現木衛二裂縫表面與震驚學界的木衛一活火山）與土星（發現微塵淡環及外型酷似《星際大戰》死星的土衛一），至今仍憑藉電池電力透過無線電波向 NASA 回傳資訊，並攜帶記錄地球影像與 55 種語言的銅製金唱片飛向星際深處。
+                    </div>
+                    <div class="analysis">
+                        <div class="blank-item">
+                            <strong>16. 解答：(B) It is still in contact with Voyager 1.</strong><br>
+                            <span class="strategy">細節定位與同義替換：</span>第四段明確指出，儘管航海家一號年代久遠且距離地球遙遠，它仍能蒐集周遭資訊並透過無線電波回傳給 NASA（<span class="keyword">send it back to NASA by means of radio waves</span>），同義替換為選項 (B)「仍與航海家一號保持聯繫（<span class="collocation">in contact with</span>）」。
+                        </div>
+                        <div class="blank-item">
+                            <strong>17. 解答：(A) (D)</strong><br>
+                            <span class="strategy">多選邏輯判別：</span><br>
+                            • <strong>(A) 正確：</strong>第三段提到航海家一號發現土星另一道由微小塵埃構成的淡環，並傳回土星衛星照片，讓科學家對土星有更多認識。<br>
+                            • <strong>(D) 正確：</strong>第一段說明 1977 年發射，第二段提到 1979 年才抵達第一站木星，歷時兩年（years）。<br>
+                            • <strong>干擾選項排除：</strong>(B) 文中未提及系統錯誤改變航道；(C) 未提及太空物體威脅；(E) NASA 並未計畫將其帶回地球；(F) 相反，木衛一活火山「震驚並顛覆」科學家原本認為只有地球有火山的認知（shocked scientists），而非證實舊觀念。
+                        </div>
+                        <div class="blank-item">
+                            <strong>18. 解答：information</strong><br>
+                            <span class="strategy">指代關係推論：</span>回看第四段原句「...enough battery power to gather <span class="keyword">information</span> about its surroundings and send <strong>it</strong> back to NASA」，由動詞 gather 與 send back 的動賓搭配可知，單數代名詞 <strong>it</strong> 指代前方的不可數名詞 <strong>information</strong>。
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- IV. Translation 翻譯 -->
+            <details>
+                <summary>IV. Translation 翻譯 (第 19–20 題)</summary>
+                <div class="content">
+                    <div class="analysis">
+                        <div class="blank-item">
+                            <strong>19. 參考解答：From another point of view, what seemed like a problem became an opportunity.</strong><br>
+                            題目：從另一個觀點來看，原本看似是問題的事情反而變成了機會。(From..., what...)<br>
+                            <span class="strategy">句型與考點拆解：</span><br>
+                            • 固定片語：<span class="collocation">From another point of view</span>（從另一個觀點來看）。<br>
+                            • 名詞子句作主詞：利用複合關係代名詞 <strong>what</strong>（= the thing that）引導主詞子句 <span class="keyword">what seemed like a problem</span>，全句時態一致使用過去式（seemed / became）。
+                        </div>
+                        <div class="blank-item">
+                            <strong>20. 參考解答：What if it rains heavily tomorrow and we have to cancel our outdoor activity?</strong><br>
+                            題目：如果明天下大雨，而我們必須取消戶外活動怎麼辦？(What...)<br>
+                            <span class="strategy">句型與考點拆解：</span><br>
+                            • 假設問句：<span class="collocation">What if + S + V...?</span>（如果…怎麼辦？），條件子句中以現在簡單式 <strong>rains</strong> 代替未來式。<br>
+                            • 關鍵搭配詞：下大雨（<span class="collocation">rain heavily</span>）、取消戶外活動（<span class="collocation">cancel our outdoor activity</span>）。
+                        </div>
+                    </div>
+                </div>
+            </details>
+
+            <!-- 全部訂正完成回報區 -->
+            <div class="finish-card">
+                <div style="font-weight: 700; color: #155724; font-size: 1.05em;">📌 看完所有閱讀與翻譯解析了嗎？</div>
+                <div style="font-size: 0.9em; color: #555; margin-top: 4px;">點擊下方按鈕回報老師，試算表狀態將更新為「✅ 全部訂正完成」。</div>
+                <button type="button" class="finish-btn" id="finish-btn">✅ 我已完成全部訂正（回報老師）</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="vocab-toast" id="vocab-toast"></div>
+
+    <script>
+        (function() {
+            const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxL1xIQXgIRypqVwnlMIg3AeEJcPb_KvQu8R4Evm9PNh3ohyFw8ow3L9q1pC3ta_0MUoQ/exec';
+
+            const EXAM_STORAGE_KEY = 'magazine_review_2026_w4_sc_int_gh';
+            const STUDENT_STORAGE_KEY = 'magazine_review_2026_w4_student';
+            const COMPLETED_STORAGE_KEY = 'magazine_review_2026_w4_completed';
+
+            const loginCard = document.getElementById('login-card');
+            const studentBar = document.getElementById('student-bar');
+            const studentDisplay = document.getElementById('student-display');
+            const examMain = document.getElementById('exam-main-content');
+            const syncStatusEl = document.getElementById('sync-status');
+
+            const inputClass = document.getElementById('input-class');
+            const inputSeat = document.getElementById('input-seat');
+            const inputName = document.getElementById('input-name');
+            const loginBtn = document.getElementById('login-btn');
+            const logoutBtn = document.getElementById('logout-btn');
+            const manualSyncBtn = document.getElementById('manual-sync-btn');
+            const finishBtn = document.getElementById('finish-btn');
+
+            const vocabNodes = Array.from(document.querySelectorAll('.vocab-word'));
+            const totalWords = vocabNodes.length;
+            const counterEl = document.getElementById('stamp-counter');
+            const progressFill = document.getElementById('progress-fill');
+            const stampHint = document.getElementById('stamp-hint');
+            const lockedBanner = document.getElementById('reading-locked-banner');
+            const unlockedBanner = document.getElementById('reading-unlocked-banner');
+            const remainingEl = document.getElementById('remaining-count');
+            const readingWrapper = document.getElementById('reading-section-wrapper');
+            const toastEl = document.getElementById('vocab-toast');
+            let toastTimer = null;
+
+            let currentStudent = null;
+            let collectedSet = new Set();
+            let isCompleted = localStorage.getItem(COMPLETED_STORAGE_KEY) === 'true';
+
+            try {
+                const savedStudent = JSON.parse(localStorage.getItem(STUDENT_STORAGE_KEY) || 'null');
+                if (savedStudent && savedStudent.studentClass && savedStudent.seatNo && savedStudent.studentName) {
+                    currentStudent = savedStudent;
+                }
+                const savedStamps = JSON.parse(localStorage.getItem(EXAM_STORAGE_KEY) || '[]');
+                if (Array.isArray(savedStamps)) {
+                    collectedSet = new Set(savedStamps);
+                }
+            } catch (e) {}
+
+            function getTimeStr() {
+                const now = new Date();
+                return now.toTimeString().slice(0, 5);
+            }
+
+            function syncToSheet(actionType) {
+                if (!currentStudent) return;
+                if (!GAS_WEBAPP_URL || !GAS_WEBAPP_URL.startsWith('https://script.google.com/')) {
+                    syncStatusEl.textContent = '⚠️ 尚未設定試算表網址';
+                    return;
+                }
+
+                const collectedCount = collectedSet.size;
+                const readingUnlocked = collectedCount >= totalWords;
+
+                const payload = {
+                    studentClass: currentStudent.studentClass,
+                    seatNo: currentStudent.seatNo,
+                    studentName: currentStudent.studentName,
+                    collectedCount: collectedCount,
+                    totalWords: totalWords,
+                    readingUnlocked: readingUnlocked,
+                    action: actionType
+                };
+
+                syncStatusEl.textContent = '☁️ 同步中...';
+
+                fetch(GAS_WEBAPP_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                }).then(() => {
+                    syncStatusEl.textContent = `☁️ 已同步 (${getTimeStr()})`;
+                }).catch(() => {
+                    syncStatusEl.textContent = '⚠️ 同步失敗，請點擊手動同步';
+                });
+            }
+
+            function applyLoginUI(shouldSync) {
+                if (currentStudent) {
+                    loginCard.classList.add('hidden');
+                    studentBar.style.display = 'flex';
+                    examMain.classList.remove('hidden');
+                    studentDisplay.textContent = `${currentStudent.studentClass} 班 ${currentStudent.seatNo} 號 ${currentStudent.studentName}`;
+                    if (shouldSync) syncToSheet(isCompleted ? 'completed' : 'login');
+                } else {
+                    loginCard.classList.remove('hidden');
+                    studentBar.style.display = 'none';
+                    examMain.classList.add('hidden');
+                }
+            }
+
+            loginBtn.addEventListener('click', () => {
+                const sClass = inputClass.value.trim();
+                const sSeat = inputSeat.value.trim();
+                const sName = inputName.value.trim();
+                if (!sClass || !sSeat || !sName) {
+                    alert('請完整填寫班級、座號與姓名！');
+                    return;
+                }
+                currentStudent = { studentClass: sClass, seatNo: sSeat, studentName: sName };
+                try {
+                    localStorage.setItem(STUDENT_STORAGE_KEY, JSON.stringify(currentStudent));
+                } catch (e) {}
+                applyLoginUI(true);
+                showToast(`👋 歡迎 ${sName}，已記錄登入狀態！`);
+            });
+
+            logoutBtn.addEventListener('click', () => {
+                if (confirm('確定要切換學生帳號嗎？')) {
+                    currentStudent = null;
+                    localStorage.removeItem(STUDENT_STORAGE_KEY);
+                    applyLoginUI(false);
+                }
+            });
+
+            manualSyncBtn.addEventListener('click', () => {
+                syncToSheet(isCompleted ? 'completed' : 'progress');
+                showToast('☁️ 已將最新進度傳送至老師試算表！');
+            });
+
+            finishBtn.addEventListener('click', () => {
+                isCompleted = true;
+                try { localStorage.setItem(COMPLETED_STORAGE_KEY, 'true'); } catch (e) {}
+                finishBtn.disabled = true;
+                finishBtn.textContent = '✅ 已回報完成訂正！';
+                syncToSheet('completed');
+                showToast('🎉 太棒了！已完成全部訂正並回報老師！');
+            });
+
+            if (isCompleted) {
+                finishBtn.disabled = true;
+                finishBtn.textContent = '✅ 已回報完成訂正！';
+            }
+
+            function speakWord(word) {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(word);
+                    utter.lang = 'en-US';
+                    utter.rate = 0.9;
+                    window.speechSynthesis.speak(utter);
+                }
+            }
+
+            function showToast(text) {
+                toastEl.textContent = text;
+                toastEl.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.remove('show');
+                }, 2400);
+            }
+
+            function updateUI() {
+                let collectedCount = 0;
+                vocabNodes.forEach((node, idx) => {
+                    const id = node.dataset.word + '_' + idx;
+                    if (collectedSet.has(id)) {
+                        node.classList.add('collected');
+                        collectedCount++;
+                    }
+                });
+
+                counterEl.textContent = `${collectedCount} / ${totalWords}`;
+                const percent = totalWords === 0 ? 100 : Math.round((collectedCount / totalWords) * 100);
+                progressFill.style.width = `${percent}%`;
+
+                const remaining = Math.max(0, totalWords - collectedCount);
+                remainingEl.textContent = remaining;
+
+                if (remaining === 0) {
+                    lockedBanner.style.display = 'none';
+                    unlockedBanner.style.display = 'block';
+                    readingWrapper.classList.remove('reading-content-locked');
+                    stampHint.textContent = '✅ 已完成所有聽力單字發音，Part 2 閱讀解析已解鎖！';
+                } else {
+                    lockedBanner.style.display = 'block';
+                    unlockedBanner.style.display = 'none';
+                    readingWrapper.classList.add('reading-content-locked');
+                }
+            }
+
+            vocabNodes.forEach((node, idx) => {
+                const word = node.dataset.word || node.textContent.trim();
+                const meaning = node.dataset.meaning || '';
+                const id = word + '_' + idx;
+
+                node.addEventListener('click', () => {
+                    speakWord(word);
+                    const isNew = !collectedSet.has(id);
+                    collectedSet.add(id);
+                    try {
+                        localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(Array.from(collectedSet)));
+                    } catch (e) {}
+                    updateUI();
+                    showToast(meaning ? `🔊 ${word}：${meaning}` : `🔊 ${word}`);
+
+                    // 每新增 5 個單字或剛集滿解鎖時，自動背景同步一次進度
+                    if (isNew && (collectedSet.size === totalWords || collectedSet.size % 5 === 0)) {
+                        syncToSheet(collectedSet.size === totalWords ? 'unlocked' : 'progress');
+                    }
+                });
+            });
+
+            updateUI();
+            applyLoginUI(false);
+        })();
+    </script>
+</body>
+</html>
